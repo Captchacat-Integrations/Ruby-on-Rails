@@ -1,0 +1,32 @@
+<script src="https://challenge.captchacat.com/ray/widget.js"></script>
+
+<div class="card">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+        <path d="M12 3v4M12 17v4M3 12h4M17 12h4"/>
+      </svg>
+    </div>
+    <span class="logo-text">Rails Demo</span>
+  </div>
+
+  <h1>Sign in</h1>
+  <p class="subtitle">Captchacat integration example</p>
+
+  <% if flash[:error] %>
+    <div class="error"><%= flash[:error] %></div>
+  <% end %>
+
+  <%= form_tag("/login", method: :post) do %>
+    <div class="form-field">
+      <%= label_tag :username, "Username" %>
+      <%= text_field_tag :username, nil, placeholder: "Enter your username", required: true %>
+    </div>
+    <div class="form-field">
+      <%= label_tag :password, "Password" %>
+      <%= password_field_tag :password, nil, placeholder: "Enter your password", required: true %>
+    </div>
+    <div class="captcha-widget" data-sitekey="<%= @site_key %>"></div>
+    <%= submit_tag "Sign In" %>
+  <% end %>
+</div>
